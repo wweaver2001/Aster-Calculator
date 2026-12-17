@@ -1,6 +1,6 @@
 name: Build Aster Android APK
 
-"on":
+on:
   push:
     branches:
       - main
