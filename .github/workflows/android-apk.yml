@@ -2,6 +2,16 @@ name: Build Aster Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android-apk.yml"
   release:
     types: [published]
 
@@ -20,7 +30,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -67,7 +76,7 @@ jobs:
           retention-days: 30
 
       - name: Attach APK to the published GitHub Release
-        if: github.event_name == 'release'
+        if: github.event_name == "release"
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.release.tag_name }}
