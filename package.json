@@ -13,9 +13,9 @@
     "build:android": "npm run build:web && cap sync android"
   },
   "devDependencies": {
-    "@capacitor/android": "9.2.0",
-    "@capacitor/cli": "9.2.0",
-    "@capacitor/core": "9.2.0",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1",
     "electron": "45.8.1",
     "electron-builder": "26.18.1"
   },
