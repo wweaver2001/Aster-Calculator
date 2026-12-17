@@ -31,11 +31,11 @@ npx --yes http-server .
 
 ## Android APK
 
-The project uses Capacitor 9. Android 8 (API 26) and newer are supported.
+The project uses Capacitor 8.7.1. Android 8 (API 26) and newer are supported.
 
 ### Build locally
 
-Install Android Studio 2026.1.4 or newer, Android SDK Platform 37, and JDK 21. Then run:
+Install Android Studio 2026.1.4 or newer, Android SDK Platform 36, and JDK 21. Then run:
 
 ```bash
 npm install
@@ -87,7 +87,7 @@ aster-calculator/
 - HTML5 and CSS3
 - Vanilla JavaScript (ES modules)
 - Electron for the portable Windows desktop build
-- Capacitor 9 for the Android application
+- Capacitor 8.7.1 for the Android application
 - GitHub Actions for automated APK builds
 
 ## License
