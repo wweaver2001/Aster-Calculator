@@ -1,0 +1,6 @@
+{
+  "appId": "com.aster.calculator",
+  "appName": "Aster Calculator",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

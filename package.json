@@ -1,0 +1,43 @@
+{
+  "name": "aster-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished scientific calculator for web, Windows and Android.",
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test",
+    "start:desktop": "electron .",
+    "dist:win": "electron-builder --win portable --x64",
+    "build:web": "node scripts/prepare-web.mjs",
+    "build:android": "npm run build:web && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.aster.calculator",
+    "productName": "Aster Calculator",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "src/**/*",
+      "main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "artifactName": "Aster-Calculator-${version}-portable.${ext}"
+  }
+}
