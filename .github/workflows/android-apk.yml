@@ -1,25 +1,19 @@
 name: Build Aster Android APK
 
-on:
-  workflow_dispatch:
+"on":
   push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "styles.css"
-      - "src/**"
-      - "scripts/**"
-      - "package.json"
-      - "capacitor.config.json"
-      - ".github/workflows/android-apk.yml"
+    branches:
+      - main
+  workflow_dispatch:
   release:
-    types: [published]
+    types:
+      - published
 
 permissions:
   contents: write
 
 jobs:
-  android-apk:
+  build-android:
     name: Build Android APK
     runs-on: ubuntu-latest
     steps:
@@ -37,37 +31,37 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
+      - name: Install Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37 build-tools;37.0.0"
 
-      - name: Install JavaScript dependencies
+      - name: Install project dependencies
         run: npm install --no-audit --no-fund
 
       - name: Run calculator tests
         run: npm test
 
-      - name: Prepare web application
+      - name: Prepare Android web assets
         run: npm run build:web
 
       - name: Generate Android project
         run: npx cap add android
 
-      - name: Sync Capacitor
+      - name: Sync Capacitor plugins and assets
         run: npx cap sync android
 
-      - name: Build installable APK
+      - name: Compile installable APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
 
-      - name: Give APK a release-friendly filename
+      - name: Copy APK for download
         shell: bash
         run: |
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk release/Aster-Calculator-Android-debug.apk
 
-      - name: Upload APK as workflow artifact
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Aster-Calculator-Android-APK
@@ -75,8 +69,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Attach APK to the published GitHub Release
-        if: github.event_name == "release"
+      - name: Attach APK to the GitHub Release
+        if: ${{ github.event_name == 'release' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.release.tag_name }}
